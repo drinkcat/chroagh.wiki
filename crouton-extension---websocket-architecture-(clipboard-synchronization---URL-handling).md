@@ -1,11 +1,11 @@
 crouton's clipboard synchronization architecture consists of the following components:
  - extension: A Chromium extension that connects to a localhost websocket server (port 30001).
-   - If the server does not respond, it retries every 5 seconds (I can't think of a way of doing this without polling).
+   - If the server does not respond, it retries every 5 seconds.
    - Once connected, it checks the server version, then listens for incoming commands.
  - crouton-websocket: A websocket server (one process only, no matter how many instances of crouton are running).
    - Accepts connections from extension. It technically supports multiple connection, but only the last connected client gets data.
    - Reads data from a FIFO input pipe (/tmp/crouton-websocket-in), and forwards requests to the extension. Sends back data on a FIFO output pipe (/tmp/crouton-websocket-out).
- - croutonclip: A script that monitors for VT change (x11), or active window change (xephyr), and copies around the clipboard data using `xclip` (again, one process only). Its design is guaranteed to be safe, so that rapid X server rotations are processed in sequence.
+ - croutonclip (again, one process only): A script that monitors for VT change (x11), or active window change (xephyr), and copies around the clipboard data using `xclip`. Its design must be guaranteed to be safe, so that rapid X server rotations are processed in sequence.
 
 ### Websocket protocol
  - Version check: Extension sends `V`, crouton-websocket replies with `V0`.
@@ -33,9 +33,11 @@ On the server side, the FIFO input pipe is in blocking mode: `read` only returns
  - We could use TCP sockets instead of FIFOs to communicate between the server and croutonclip, but sockets are less shell-friendly, and netcat is inconsistent (there are 2 versions that behave significantly differently).
  - crouton-websocket could synchronize Chromium's clipboard with the X clipboard running on Chromium OS X server (display :0). However the code to do so is not simple (have a look at `xclip` source code): better to rely on `xclip`. Also, having a pipe allows for other commands such as opening a new tab in Chromium OS, etc.
  - There is no "pollution" of crouton with GPL'ed code. libwebsockets (LGPL to start with) explicitely allows for static linking of the library, even with prioprietary software.
+ - We do not rely on `ratpoison` event handler: I do not think it guarantees that we do not miss any display during fast switching (and we need another way for `METHOD=x11` anyway).
 
 ### TODO
  - Implement URL handling.
  - Do not override buffer if data is the same (to preserve formatting if rich text is being pasted)
  - crouton-vtmonitor should be able to use `VT_WAITEVENT` to avoid spawning 63 threads...
  - First clipboard is lost (we need to wait for the extension to connect)
+ - Push notifications to get the extension to connect more quickly, without polling? Would that even work?!?
