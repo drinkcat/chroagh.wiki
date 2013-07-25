@@ -4,8 +4,8 @@ crouton's clipboard synchronization architecture consists of the following compo
    - Once connected, it checks the server version, then listens for incoming commands.
  - crouton-websocket: A websocket server (one process only, no matter how many instances of crouton are running).
    - Accepts connections from extension. It technically supports multiple connection, but only the last connected client gets data.
-   - Reads data from a FIFO input pipe (/tmp/crouton-websocket-in), and forwards requests to the extension. Sends back data on a FIFO output pipe (/tmp/crouton-websocket-out).
- - croutonclip (again, one process only): A script that monitors for VT change (x11), or active window change (xephyr), and copies around the clipboard data using `xclip`. Its design must be guaranteed to be safe, so that rapid X server rotations are processed in sequence.
+   - Reads data from a FIFO input pipe (`/tmp/crouton-websocket-in`), and forwards requests to the extension. Sends back data on a FIFO output pipe (`/tmp/crouton-websocket-out`).
+ - croutonclip (again, one process only): A script that monitors for VT change (x11), or active window change (xephyr), and copies around the clipboard data using either `xclip` or crouton-websocket FIFOs. Its design must be guaranteed to be safe, so that rapid X server rotations are processed in sequence.
 
 ### Websocket protocol
  - Version check: Extension sends `V`, crouton-websocket replies with `V0`.
