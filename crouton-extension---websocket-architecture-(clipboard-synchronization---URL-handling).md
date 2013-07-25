@@ -12,7 +12,7 @@ crouton's clipboard synchronization architecture consists of the following compo
  - Write (or paste to Chromium): crouton-websocket sends `W<payload>`, extension replies with `WOK`.
  - Read (or copy from Chromium): crouton-websocket sends `R`, extension replies with `R<payload>`
 
-The websocket protocol is frame-based, so the payload is guaranteed to be transmitted atomically: no incomplete reads/writes. There is no maximum frame length.
+The websocket protocol is frame-based, so the payload is guaranteed to be transmitted atomically: no incomplete reads/writes. There is no maximum frame length (up to 2**63 bytes...).
 
 ### FIFO protocol
  - Write (or paste to Chromium): croutonclip writes `W<payload>` to FIFO input. crouton-websocket replies with `WOK` on FIFO output.
