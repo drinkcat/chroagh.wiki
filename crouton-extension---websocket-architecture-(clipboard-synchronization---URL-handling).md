@@ -27,7 +27,7 @@ To circumvent this problem, croutonclip must behave as follows:
 
 We also need to make sure that only one process communicates with the server at a time: this can be done by `flock`ing a lock, but it is currently unnecessary as there is only one instance of croutonclip.
 
-On the server side, the FIFO input pipe is in blocking mode: `read` only returns 0 upon EOF (croutonclip is done writing). Ack/data is then written to the output pipe. To prevent from blocking forever if croutonclip closes, the server only tries to write the data for 3 seconds. croutonclip should also probably timeout.
+On the server side, the FIFO input pipe is in blocking mode: `read` only returns 0 upon EOF (croutonclip is done writing). Ack/data is then written to the output pipe. To prevent from blocking forever if croutonclip does not read the pipe, the server only tries to write the data for 3 seconds. croutonclip should also probably timeout.
 
 ### Other notes
  - We could use TCP sockets instead of FIFOs to communicate between the server and croutonclip, but sockets are less shell-friendly, and netcat is inconsistent (there are 2 versions that behave significantly differently).
