@@ -38,3 +38,4 @@ On the server side, the FIFO input pipe is in blocking mode: `read` only returns
  - Implement URL handling.
  - Do not override buffer if data is the same (to preserve formatting if rich text is being pasted)
  - crouton-vtmonitor should be able to use `VT_WAITEVENT` to avoid spawning 63 threads...
+ - First clipboard is lost (we need to wait for the extension to connect)
