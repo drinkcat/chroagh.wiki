@@ -32,7 +32,7 @@ On the server side, the FIFO input pipe is in blocking mode: `read` only returns
 ### Other notes
  - We could use TCP sockets instead of FIFOs to communicate between the server and croutonclip, but sockets are less shell-friendly, and netcat is inconsistent (there are 2 versions that behave significantly differently).
  - crouton-websocket could synchronize Chromium's clipboard with the X clipboard running on Chromium OS X server (display :0). However the code to do so is not simple (have a look at `xclip` source code): better to rely on `xclip`. Also, having a pipe allows for other commands such as opening a new tab in Chromium OS, etc.
- - There is no "pollution" of crouton with GPL'ed code. libwebsockets (LGPL to start with) explicitely allows for static linking of the library, even with prioprietary software.
+ - There is no "pollution" of crouton with GPL'ed code. libwebsockets (LGPL to start with) explicitely allows for static linking of the library, even with proprietary software.
  - We do not rely on `ratpoison` event handler: I do not think it guarantees that we do not miss any display during fast switching (and we need another way for `METHOD=x11` anyway).
 
 ### TODO
