@@ -7,17 +7,18 @@ crouton's clipboard synchronization architecture consists of the following compo
    - Reads data from a FIFO input pipe (`/tmp/crouton-websocket-in`), and forwards requests to the extension. Sends back data on a FIFO output pipe (`/tmp/crouton-websocket-out`).
  - croutonclip (again, one process only): A script that monitors for VT change (x11), or active window change (xephyr), and copies around the clipboard data using either `xclip` or crouton-websocket FIFOs. Its design must be guaranteed to be safe, so that rapid X server rotations are processed in sequence.
 
-### Websocket protocol
+### Websocket/FIFO protocol
+
+Commands from extension:
  - Version check: Extension sends `V`, crouton-websocket replies with `V0`.
- - Write (or paste to Chromium): crouton-websocket sends `W<payload>`, extension replies with `WOK`.
- - Read (or copy from Chromium): crouton-websocket sends `R`, extension replies with `R<payload>`
+
+Commands from FIFO in pipe (crouton-websocket only does forwarding in this case):
+ - Write (or paste to Chromium): croutonclip sends `W<payload>`, extension replies with `WOK`.
+ - Read (or copy from Chromium): croutonclip sends `R`, extension replies with `R<payload>`
+ - Ping: croutonclip sends `P<payload>`, extension replies with `P<payload>`
+ - crouton-websocket replies `E<error message>` in case of error (extension not connected, etc.).
 
 The websocket protocol is frame-based, so the payload is guaranteed to be transmitted atomically: no incomplete reads/writes. There is no maximum frame length (up to 2**63 bytes...).
-
-### FIFO protocol
- - Write (or paste to Chromium): croutonclip writes `W<payload>` to FIFO input. crouton-websocket replies with `WOK` on FIFO output.
- - Read (or copy from Chromium): croutonclip writes `R` to FIFO input, crouton-websocket replies with `R<payload>` on FIFO output.
- - crouton-websocket replies `E<error message>` in case of error (extension not connected, etc.).
 
 FIFOs are a bit trickier to handle, as atomicity is only guaranteed for packets up to 4096 bytes (`PIPE_BUF` value on Linux, see `man 7 pipe`), and multiple writes may still appear as a single command (e.g. if croutonclip write `Wa` then `Wb`, and the server is busy at the time the first command arrives, it may erroneously read `WaWb`). One could include the packet size after the `W`, but that would increase croutonclip's complexity (remember: it's shell...).
 
@@ -37,7 +38,4 @@ On the server side, the FIFO input pipe is in blocking mode: `read` only returns
 
 ### TODO
  - Implement URL handling.
- - Do not override buffer if data is the same (to preserve formatting if rich text is being pasted)
- - crouton-vtmonitor should be able to use `VT_WAITEVENT` to avoid spawning 63 threads...
- - First clipboard is lost (we need to wait for the extension to connect)
- - Push notifications to get the extension to connect more quickly, without polling? Would that even work?!?
+ - Do not override buffer if data is the same (to preserve formatting if rich text is being pasted). DONE, but still a bug if clipboard appears empty (like if you copy a selection in GIMP)
