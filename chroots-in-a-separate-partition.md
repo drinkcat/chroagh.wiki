@@ -40,6 +40,16 @@ TODO: Use installer to restore (not edit-chroot!)
 
 `sudo installer/main.sh -b`
 
+## Remove the partition
+
+Want to get rid of crouton? Sure!
+
+```
+sudo sh installer/main.sh -S -r
+```
+
+Or use a recovery USB.
+
 ## Compatibility with mainline crouton
 
 Tell beta-testers how to use the partition with master crouton, if they want to do that.
