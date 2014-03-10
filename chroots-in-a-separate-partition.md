@@ -1,4 +1,4 @@
-It is now possible to install chroot in a separate partitions. This has the advantage of making the chroots immune to powerwash or accidental switching to non-dev mode (be it by cats, significant others, children, cousins [1]).
+It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-dev mode (be it by cats, significant others, children, cousins [1]).
 
 The disadvantages are:
 * The stateful partition is split (TODO: fill)
