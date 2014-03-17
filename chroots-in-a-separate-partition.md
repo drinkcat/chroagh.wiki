@@ -28,7 +28,7 @@ The list of chroots can be obtained with `ls /usr/local/chroots`, then, backing 
 sudo edit-chroot -f "/media/remove/USB Drive/..." -b [list of chroots]
 sudo delete-chroot [list of chroots]
 ```
-WARNING: You are responsible for checking that chroots are backed up properly (e.g. by trying to restore them).
+WARNING: You are responsible for checking that chroots are backed up properly before deleting them (e.g. by trying to restore them).
 
 ### Create the crouton partition
 
