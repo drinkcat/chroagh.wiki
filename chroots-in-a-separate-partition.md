@@ -70,7 +70,7 @@ Or use a recovery USB.
 
 ## Compatibility with mainline crouton
 
-If you created the partition, but went back to "normal" crouton, you can still access your chroot in the separate partition, using the following commands.
+If you created the partition, but went back to master crouton, you can still access your chroot in the separate partition, using the following commands.
 
 First, make sure the mount point exists:
 ```
