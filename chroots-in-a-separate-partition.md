@@ -8,8 +8,6 @@ The disadvantages are:
 
 ### Fetch and extract the separate_partition branch
 
-(TO BE REMOVED ONCE MERGED)
-
 First, make sure to delete all subfolders in your `Downloads` folder that start with `drinkcat-chroagh`.
 
 ```
@@ -79,11 +77,9 @@ Or use a [recovery USB](https://support.google.com/chromebook/answer/1080595?hl=
 
 If you did not follow this guide thoroughly, you may still have chroots in /usr/local/chroots. You can still access them by adding `-c /usr/local/chroots` to `enter-chroot` and other commands.
 
-## Compatibility with mainline crouton
+## Compatibility with master crouton
 
-(TO BE REMOVED ONCE MERGED)
-
-If you created the partition, but went back to master crouton, you can still access your chroot in the separate partition, using the following commands.
+If you created the partition, but went back to master crouton, you can still access your chroots in the separate partition, using the following commands.
 
 First, make sure the mount point exists:
 ```
@@ -95,7 +91,7 @@ Then, figure out your root device:
 rootdev -d -s
 ```
 
-It will be `/dev/sda` on Intel-based Chromebooks, `/dev/mmcblk0`. Now, mount the partition, using either of these 2 commands:
+It will be `/dev/sda` on Intel-based Chromebooks, `/dev/mmcblk0` on ARM ones. Now, mount the partition, using either of these 2 commands:
 ```
 sudo mount /dev/mmcblk0p13 /var/crouton
 sudo mount /dev/sda13 /var/crouton
