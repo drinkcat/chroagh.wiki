@@ -8,6 +8,8 @@ The disadvantages are:
 
 ### Fetch and extract the separate_partition branch
 
+(TO BE REMOVED ONCE MERGED)
+
 First, make sure to delete all subfolders in your `Downloads` folder that start with `drinkcat-chroagh`.
 
 ```
@@ -52,6 +54,11 @@ sudo sh installer/main.sh -f /path/to/backup_tarball.tar.gz
 
 WARNING: Do not use `edit-chroot` for this purpose! (actually, you can use `edit-chroot` from the second chroot onwards)
 
+### Use the chroots
+
+The scripts work as usual: crouton detects if the partition is present, and uses those, so you can use:
+`sudo enter-chroot`, `sudo startxfce4`, as usual.
+
 ## Disaster recovery
 
 So, somebody wiped your Chromebook, or you decided to downgrade channel. You can easily restore the crouton scripts with:
@@ -68,7 +75,13 @@ sudo sh installer/main.sh -S -r
 
 Or use a [recovery USB](https://support.google.com/chromebook/answer/1080595?hl=en).
 
+## Access chroots in the stateful partition
+
+If you did not follow this guide thoroughly, you may still have chroots in /usr/local/chroots. You can still access them by adding `-c /usr/local/chroots` to `enter-chroot` and other commands.
+
 ## Compatibility with mainline crouton
+
+(TO BE REMOVED ONCE MERGED)
 
 If you created the partition, but went back to master crouton, you can still access your chroot in the separate partition, using the following commands.
 
