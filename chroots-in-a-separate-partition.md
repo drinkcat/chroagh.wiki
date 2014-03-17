@@ -2,7 +2,7 @@ It is now possible to install chroot in a separate partition. This has the advan
 
 The disadvantages are:
 * The stateful partition is split in 2 parts. One part contains your Chromium profile and Downloads folder, the other the crouton chroots. This inevitably wastes some disk space.
-* Pressing space during boot, and switching back to non-developer mode, does not restore the Chromebook to a pristine state (runnning scripts provided by crouton, or a recovery USB is needed)
+* Pressing space during boot, and switching back to non-developer mode, does not restore the Chromebook to a pristine state (You need to run some crouton scripts, or use a recovery USB is needed)
 
 ## Step-by-step instructions
 
@@ -66,7 +66,7 @@ Want to get rid of crouton? Sure!
 sudo sh installer/main.sh -S -r
 ```
 
-Or use a recovery USB.
+Or use a [recovery USB](https://support.google.com/chromebook/answer/1080595?hl=en).
 
 ## Compatibility with mainline crouton
 
