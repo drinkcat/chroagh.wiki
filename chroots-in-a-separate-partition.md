@@ -1,7 +1,7 @@
-It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-dev mode (be it by cats, significant others, children, cousins [1]).
+It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-developer mode (be it by cats, significant others, children, cousins [1]).
 
 The disadvantages are:
-* The stateful partition is split in 2 parts. One part contains the Downloads folder, the other the crouton chroots. This inevitably wastes some disk space.
+* The stateful partition is split in 2 parts. One part contains your Chromium profile and Downloads folder, the other the crouton chroots. This inevitably wastes some disk space.
 * Pressing space during boot, and switching back to non-developer mode, does not restore the Chromebook to a pristine state (runnning scripts provided by crouton, or a recovery USB is needed)
 
 ## Step-by-step instructions
