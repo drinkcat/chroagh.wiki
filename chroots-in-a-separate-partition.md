@@ -1,7 +1,7 @@
 It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-dev mode (be it by cats, significant others, children, cousins [1]).
 
 The disadvantages are:
-* The stateful partition is split (TODO: fill)
+* The stateful partition is split in 2 parts. One part contains the Downloads folder, the other the crouton chroots. This inevitably wastes some disk space.
 * Pressing space during boot, and switching back to non-developer mode, does not restore the Chromebook to a pristine state (runnning scripts provided by crouton, or a recovery USB is needed)
 
 ## Step-by-step instructions
@@ -10,14 +10,14 @@ The disadvantages are:
 
 First, save all your existing work, and exit all running chroots.
 
-Backing up all existing chroots to external media is recommended: This avoid wastage of precious disk space (the stateful partition cannot be shrunk as much if chroots are present...).
+Backing up all existing chroots to external media is recommended: This allows the stateful partition to be shrunk to a smaller size.
 
 The list of chroots can be obtained with `ls /usr/local/chroots`, then, backing up and deleting the chroots is performed using:
 ```
 sudo edit-chroot -f "/media/remove/USB Drive/..." -b [list of chroots]
 sudo delete-chroot [list of chroots]
 ```
-NOTE: You are responsible for checking that chroots are backed up properly (e.g. by trying to restore them).
+WARNING: You are responsible for checking that chroots are backed up properly (e.g. by trying to restore them).
 
 ### Create the crouton partition
 
