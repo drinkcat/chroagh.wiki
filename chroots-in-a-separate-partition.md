@@ -34,7 +34,7 @@ crouton will complain if specified sizes cannot be satisfied, then reconfirm the
 
 ### Restore the chroots
 
-TODO: Use installer to restore (not edit-chroot!)
+TODO: Use installer to restore (not edit-chroot as it will put it in the wrong place!)
 
 ## Disaster recovery
 
