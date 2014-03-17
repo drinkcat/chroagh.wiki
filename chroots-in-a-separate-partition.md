@@ -6,6 +6,17 @@ The disadvantages are:
 
 ## Step-by-step instructions
 
+### Fetch and extract the separate_partition branch
+
+First, make sure to delete all subfolders in your `Downloads` folder that start with `drinkcat-chroagh`.
+
+```
+cd ~/Downloads
+wget https://api.github.com/repos/drinkcat/chroagh/tarball/separate_partition -O chroagh.tar.gz
+tar xvf chroagh.tar.gz
+cd drinkcat-chroagh-*
+```
+
 ### Backup existing chroots
 
 First, save all your existing work, and exit all running chroots.
@@ -34,9 +45,16 @@ crouton will complain if specified sizes cannot be satisfied, then reconfirm the
 
 ### Restore the chroots
 
-TODO: Use installer to restore (not edit-chroot as it will put it in the wrong place!)
+To restore the chroots, run, for each backup file:
+```
+sudo sh installer/main.sh -f /path/to/backup_tarball.tar.gz
+```
+
+WARNING: Do not use `edit-chroot` for this purpose! (actually, you can use `edit-chroot` from the second chroot onwards)
 
 ## Disaster recovery
+
+So, somebody wiped your Chromebook, or you decided to downgrade channel. You can easily restore the crouton scripts with:
 
 `sudo installer/main.sh -b`
 
