@@ -1,4 +1,4 @@
-It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-developer mode (be it by cats, significant others, children, cousins [1]).
+It is now possible to install chroot in a separate partition. This has the advantage of making the chroots immune to powerwash or accidental switching to non-developer mode (be it by cats, significant others, children, cousins... [1]).
 
 The disadvantages are:
 * The stateful partition is split in 2 parts. One part contains your Chromium profile and Downloads folder, the other the crouton chroots. This inevitably wastes some disk space.
