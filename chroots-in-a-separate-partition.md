@@ -17,6 +17,8 @@ tar xvf chroagh.tar.gz
 cd drinkcat-chroagh-*
 ```
 
+The rest of the instructions need to be run from that directory.
+
 ### Backup existing chroots
 
 First, save all your existing work, and exit all running chroots.
@@ -59,9 +61,9 @@ The scripts work as usual: crouton detects if the partition is present, and uses
 
 ## Disaster recovery
 
-So, somebody wiped your Chromebook, or you decided to downgrade channel. You can easily restore the crouton scripts with:
+So, somebody wiped your Chromebook, or you decided to downgrade channel. You will not be able to use `enter-chroot` and `start*`, but you can easily restore these with:
 
-`sudo installer/main.sh -b`
+`sudo sh installer/main.sh -b`
 
 ## Remove the partition
 
