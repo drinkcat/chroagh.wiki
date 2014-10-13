@@ -70,7 +70,7 @@ So, somebody wiped your Chromebook, or you decided to downgrade channel. You wil
 Want to get rid of crouton? Sure!
 
 ```
-sudo sh installer/main.sh -S -r
+sudo sh installer/main.sh -S -d
 ```
 
 Or use a [recovery USB](https://support.google.com/chromebook/answer/1080595?hl=en).
