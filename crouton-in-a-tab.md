@@ -15,12 +15,12 @@ The rest of the instructions need to be run from that directory.
 
 First, go to [chrome://extensions](chrome://extensions) and disable the existing extension, then install the [test extension](https://chrome.google.com/webstore/detail/crouton-integration/kaomimdmdcfdapbjhbomefbbfoaghddn).
 
-### Install a chroot with criat/xiat
+### Install a chroot with kiwi/xiwi
 
-I do not recommend running xiat on an existing chroot yet, but you can create a new one with
+I do not recommend running xiwi on an existing chroot yet, but you can create a new one with
 
 ```
-sudo sh installer/main.sh -r trusty -n trusty.xiat -t xiat,xfce
+sudo sh installer/main.sh -r trusty -n trusty.xiwi -t xiwi,xfce
 ```
 
 Please test other releases, and other targets, and tell us what you think, bugs you encounter, etc.
