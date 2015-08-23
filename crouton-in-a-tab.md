@@ -17,7 +17,7 @@ First, go to [chrome://extensions](chrome://extensions) and disable the existing
 
 ### Install a chroot with kiwi/xiwi
 
-I do not recommend running kiwi on an existing chroot yet, but you can create a new one with
+I do not recommend running xiwi on an existing chroot yet, but you can create a new one with
 
 ```
 sudo sh installer/main.sh -r trusty -n trusty.xiwi -t xiwi,xfce
